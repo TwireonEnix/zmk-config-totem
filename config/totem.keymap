@@ -11,9 +11,7 @@
 // ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 
 #include <behaviors.dtsi>
-#include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/pointing.h>
 
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 1200  // default: 600
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 30    // default: 10
@@ -24,6 +22,7 @@
  * 24 25 26 27 28 29 | 30 31 32 33 34 35
  *          36 37 38 | 39 40 41
  */
+
 #define KEYS_L  0  1  2  3  4  \
                10 11 12 13 14 \
                20 21 22 23 24 25
@@ -33,8 +32,7 @@
 #define THUMBS 32 33 34 35 36 37
 
 / {
-
- macros {
+    macros {
         upDirectory: upDirectory {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -61,6 +59,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "balanced";
             tapping-term-ms = <280>;
             quick-tap-ms = <175>;
@@ -73,6 +72,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             flavor = "balanced";
             tapping-term-ms = <280>;
             quick-tap-ms = <175>;
@@ -87,6 +87,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&mo>, <&kp>;
+
             tapping-term-ms = <260>;
             quick-tap-ms = <175>;       /* was missing – enables double-tap on thumb keys */
             flavor = "tap-preferred";
@@ -97,6 +98,7 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
+
             tapping-term-ms = <175>;
             quick-tap-ms = <130>;
             require-prior-idle-ms = <125>;
@@ -110,10 +112,10 @@
 
         base {
             bindings = <
-          &kp Q  &kp L  &kp Y     &kp P  &kp B    &kp Z      &kp F            &kp O          &kp U      &kp SLASH
-          &kp A  &kp S  &kp D     &kp F  &kp G    &kp H      &kp J            &kp K          &kp L      &kp SEMI
-&kp RALT  &kp W  &kp X  &kp C     &kp V  &kp B    &kp X      &kp H            &kp COLON      &kp COMMA  &kp PERIOD  &kp APOS
-                        &kp LGUI  &mo 0  &mo 0    &kp SPACE  &kp RIGHT_SHIFT  &kp RIGHT_ALT
+          &kp Q                &kp L             &kp Y                 &kp P              &kp B               &kp Z       &kp F              &kp O              &kp U            &kp SLASH
+          &hml LEFT_CONTROL C  &hml LALT R       &hml LEFT_WIN S       &hml LEFT_SHIFT T  &kp G               &kp M       &hmr LEFT_SHIFT N  &hmr LEFT_GUI E    &hmr LEFT_ALT I  &hmr LEFT_CONTROL A
+&kp RALT  &kp W                &mt_fast LG(X) J  &mt_fast LG(C) V      &mt_fast LG(V) D   &mt_fast LG(Z) K    &kp X       &kp H              &kp COLON          &kp COMMA        &kp PERIOD           &kp APOS
+                                                 &to_fast (4) LS(TAB)  &to_fast 3 SPACE   &kp BACKSPACE       &kp ESCAPE  &to_fast 1 ENTER   &to_fast 2 DELETE
             >;
         };
 
@@ -153,5 +155,4 @@
             >;
         };
     };
-
 };
